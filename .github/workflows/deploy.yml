@@ -24,20 +24,21 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Inject API key into JS file
+      - name: Inject API key into JS files
         env:
           API_KEY: ${{ secrets.API_KEY }}
         run: |
           node -e '
             const fs = require("fs");
-            const file = "script.js";
+            const files = ["script.js", "movie-details.js"];
             if (!process.env.API_KEY) throw new Error("API_KEY secret is not set");
-            const content = fs.readFileSync(file, "utf8");
-            if (!content.includes("__API_KEY__")) {
-              throw new Error("Placeholder __API_KEY__ not found in " + file);
+            for (const file of files) {
+              const content = fs.readFileSync(file, "utf8");
+              if (content.includes("__API_KEY__")) {
+                const updated = content.replaceAll("__API_KEY__", () => process.env.API_KEY);
+                fs.writeFileSync(file, updated);
+              }
             }
-            const updated = content.replaceAll("__API_KEY__", () => process.env.API_KEY);
-            fs.writeFileSync(file, updated);
           '
 
       - name: Setup Pages
