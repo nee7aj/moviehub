@@ -1,0 +1,54 @@
+/* Ambient crimson hero lighting */
+.hero-ambient {
+  background:
+    radial-gradient(60% 70% at 50% 0%, rgba(220, 38, 38, 0.22) 0%, rgba(159, 18, 57, 0.08) 45%, transparent 100%);
+}
+
+/* Option 1: Half-red fading to muted glass capsule border */
+.split-border {
+  background:
+    linear-gradient(90deg, rgba(39, 39, 46, 0.88) 0%, rgba(24, 24, 29, 0.82) 55%, rgba(24, 24, 29, 0.72) 100%) padding-box,
+    linear-gradient(
+      90deg,
+      #f43f5e 0%,
+      #ef4444 45%,
+      rgba(255, 255, 255, 0.16) 58%,
+      rgba(255, 255, 255, 0.14) 100%
+    ) border-box;
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.split-border:focus-within {
+  background:
+    linear-gradient(90deg, rgba(39, 39, 46, 0.94) 0%, rgba(20, 20, 24, 0.9) 100%) padding-box,
+    linear-gradient(
+      90deg,
+      #f43f5e 0%,
+      #ef4444 58%,
+      rgba(244, 63, 94, 0.35) 85%,
+      rgba(255, 255, 255, 0.22) 100%
+    ) border-box;
+  box-shadow: 0 0 32px rgba(239, 68, 68, 0.18);
+}
+
+/* Custom Spinner Loader */
+.loader {
+  width: 50px;
+  --b: 8px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  padding: 1px;
+  background: conic-gradient(#0000 10%, #f03355) content-box;
+  -webkit-mask:
+    repeating-conic-gradient(#0000 0deg, #000 1deg 20deg, #0000 21deg 36deg),
+    radial-gradient(farthest-side, #0000 calc(100% - var(--b) - 1px), #000 calc(100% - var(--b)));
+  -webkit-mask-composite: destination-in;
+          mask-composite: intersect;
+  animation: l4 1s infinite steps(10);
+}
+
+@keyframes l4 {
+  to {
+    transform: rotate(1turn);
+  }
+}
